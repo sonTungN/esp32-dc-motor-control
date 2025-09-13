@@ -1,52 +1,52 @@
+// ==============================================
+// Pin definitions for the encoders
+// ==============================================
+#define ENC1_A 36 // Pin used on ESP32 for the ENC4_A
+#define ENC1_B 39 // Pin used on ESP32 for the ENC4_B
+
+#define ENC2_A 23 // Pin used on ESP32 for the ENC1_A
+#define ENC2_B 19 // Pin used on ESP32 for the ENC1_B
+
+#define ENC3_A 34 // Pin used on ESP32 for the ENC3_A
+#define ENC3_B 35 // Pin used on ESP32 for the ENC3_B
+
+#define ENC4_A 18 // Pin used on ESP32 for the ENC2_A
+#define ENC4_B 17 // Pin used on ESP32 for the ENC2_B
 
 // ==============================================
-// Pin definitions for the encoders (orientation-based)
-// Use sequential placeholder pins for demo; replace with real pins later
+// Pin definitions for the motors
 // ==============================================
-#define ENC_FL_A 1 // Placeholder pin for Encoder Front-Left A
-#define ENC_FL_B 2 // Placeholder pin for Encoder Front-Left B
-#define ENC_FR_A 3 // Placeholder pin for Encoder Front-Right A
-#define ENC_FR_B 4 // Placeholder pin for Encoder Front-Right B
-#define ENC_BL_A 5 // Placeholder pin for Encoder Back-Left A
-#define ENC_BL_B 6 // Placeholder pin for Encoder Back-Left B
-#define ENC_BR_A 7 // Placeholder pin for Encoder Back-Right A
-#define ENC_BR_B 8 // Placeholder pin for Encoder Back-Right B
+
+#define MOT1_A 33 // Pin used on ESP32 for the MOT4_A
+#define MOT1_B 32 // Pin used on ESP32 for the MOT4_B
+#define MOT2_A 27 // Pin used on ESP32 for the MOT1_A
+#define MOT2_B 14 // Pin used on ESP32 for the MOT1_B
+#define MOT3_A 25 // Pin used on ESP32 for the MOT3_A
+#define MOT3_B 26 // Pin used on ESP32 for the MOT3_B
+#define MOT4_A 4  // Pin used on ESP32 for the MOT2_A
+#define MOT4_B 13 // Pin used on ESP32 for the MOT2_B
 
 // ==============================================
-// Pin definitions for the motors (IBT-2 inputs; orientation-based)
-// Use sequential placeholder pins for demo; replace with real pins later
+// PWM Channel definitions for the motors
 // ==============================================
-#define MOTOR_FL_A 9  // Placeholder pin for Motor Front-Left A
-#define MOTOR_FL_B 10 // Placeholder pin for Motor Front-Left B
-#define MOTOR_FR_A 11 // Placeholder pin for Motor Front-Right A
-#define MOTOR_FR_B 12 // Placeholder pin for Motor Front-Right B
-#define MOTOR_BL_A 13 // Placeholder pin for Motor Back-Left A
-#define MOTOR_BL_B 14 // Placeholder pin for Motor Back-Left B
-#define MOTOR_BR_A 15 // Placeholder pin for Motor Back-Right A
-#define MOTOR_BR_B 16 // Placeholder pin for Motor Back-Right B
-
-// ==============================================
-// PWM Channel definitions for the motors (orientation-based)
-// Use sequential placeholder channel numbers for demo
-// ==============================================
-#define PWM_FL_A 1 // PWM Channel attached to MOTOR_FL_A
-#define PWM_FL_B 2 // PWM Channel attached to MOTOR_FL_B
-#define PWM_FR_A 3 // PWM Channel attached to MOTOR_FR_A
-#define PWM_FR_B 4 // PWM Channel attached to MOTOR_FR_B
-#define PWM_BL_A 5 // PWM Channel attached to MOTOR_BL_A
-#define PWM_BL_B 6 // PWM Channel attached to MOTOR_BL_B
-#define PWM_BR_A 7 // PWM Channel attached to MOTOR_BR_A
-#define PWM_BR_B 8 // PWM Channel attached to MOTOR_BR_B
+#define PWM1_A 0 // PWM Channel attached to MOT1_A
+#define PWM1_B 1 // PWM Channel attached to MOT1_B
+#define PWM2_A 2 // PWM Channel attached to MOT2_A
+#define PWM2_B 3 // PWM Channel attached to MOT2_B
+#define PWM3_A 4 // PWM Channel attached to MOT3_A
+#define PWM3_B 5 // PWM Channel attached to MOT3_B
+#define PWM4_A 6 // PWM Channel attached to MOT4_A
+#define PWM4_B 7 // PWM Channel attached to MOT4_B
 
 // ==============================================
 // Variables
 // ==============================================
-unsigned long Serial_time = 0;           // Serial time in us
-double w1 = 0, w1_ref = 0, MOT1_cmd = 0; // Motor 1 speed, reference, command
-double w2 = 0, w2_ref = 0, MOT2_cmd = 0; // Motor 2 speed, reference, command
-double w3 = 0, w3_ref = 0, MOT3_cmd = 0; // Motor 3 speed, reference, command
-double w4 = 0, w4_ref = 0, MOT4_cmd = 0; // Motor 4 speed, reference, command
-volatile long EncoderTick1 = 0;          // Encoder tick count for encoder 1
-volatile long EncoderTick2 = 0;          // Encoder tick count for encoder 2
-volatile long EncoderTick3 = 0;          // Encoder tick count for encoder 3
-volatile long EncoderTick4 = 0;          // Encoder tick count for encoder 4
+unsigned long Serial_time = 0; // Serial time in us
+double w1, w1_ref, MOT1_cmd;   // Speed, reference ,and command for the motor 1
+double w2, w2_ref, MOT2_cmd;   // Speed, reference ,and command for the motor 2
+double w3, w3_ref, MOT3_cmd;   // Speed, reference ,and command for the motor 3
+double w4, w4_ref, MOT4_cmd;   // Speed, reference ,and command for the motor 4
+volatile long EncoderTick1;    // Encoder tick count for encoder 1
+volatile long EncoderTick2;    // Encoder tick count for encoder 2
+volatile long EncoderTick3;    // Encoder tick count for encoder 3
+volatile long EncoderTick4;    // Encoder tick count for encoder 4
